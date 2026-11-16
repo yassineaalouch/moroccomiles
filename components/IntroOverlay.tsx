@@ -1,6 +1,5 @@
 "use client";
 
-import { AnimatePresence, motion } from "framer-motion";
 import { useEffect, useLayoutEffect, useState } from "react";
 
 type GatePanelProps = {
@@ -54,34 +53,16 @@ export function DoorOverlay({
 }) {
   return (
     <div className="pointer-events-none fixed inset-0 z-[100] overflow-hidden bg-transparent">
-      <motion.div
-        className="pointer-events-auto absolute inset-y-0 left-0 w-1/2 bg-morocco-dark"
-        animate={doorsOpen ? { x: "-100%" } : { x: 0 }}
-        transition={{ duration: 1.5, ease: [0.76, 0, 0.24, 1] }}
-      >
+      <div className={`gate-door gate-door-left pointer-events-auto absolute inset-y-0 left-0 w-1/2 bg-morocco-dark ${doorsOpen ? "is-open" : ""}`}>
         <GatePanel id={`${idPrefix}-left`} />
-      </motion.div>
-      <motion.div
-        className="pointer-events-auto absolute inset-y-0 right-0 w-1/2 bg-morocco-dark"
-        animate={doorsOpen ? { x: "100%" } : { x: 0 }}
-        transition={{ duration: 1.5, ease: [0.76, 0, 0.24, 1] }}
-      >
+      </div>
+      <div className={`gate-door gate-door-right pointer-events-auto absolute inset-y-0 right-0 w-1/2 bg-morocco-dark ${doorsOpen ? "is-open" : ""}`}>
         <GatePanel id={`${idPrefix}-right`} mirrored />
-      </motion.div>
-      <AnimatePresence>
-        {showGreeting && (
-          <motion.div
-            className="pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center"
-            initial={{ opacity: 1, filter: "blur(0px)" }}
-            animate={{ opacity: 1, filter: "blur(0px)" }}
-            exit={{ opacity: 0, filter: "blur(10px)" }}
-            transition={{ duration: 0.5, ease: "easeOut" }}
-          >
-            <p className="mb-5 text-[9px] uppercase tracking-[0.55em] text-morocco-sand/60 sm:text-[10px]">{subtitle}</p>
-            <h2 className="font-serif text-4xl tracking-wide text-morocco-saffron sm:text-6xl lg:text-7xl">{title}</h2>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      </div>
+      <div className={`gate-greeting pointer-events-none absolute inset-0 z-10 flex flex-col items-center justify-center px-6 text-center ${showGreeting ? "" : "is-gone"}`}>
+        <p className="mb-5 text-[9px] uppercase tracking-[0.55em] text-morocco-sand/60 sm:text-[10px]">{subtitle}</p>
+        <h2 className="font-serif text-4xl tracking-wide text-morocco-saffron sm:text-6xl lg:text-7xl">{title}</h2>
+      </div>
     </div>
   );
 }
@@ -119,9 +100,9 @@ export default function IntroOverlay({
     } else {
       sessionStorage.setItem(storageKey, "seen");
     }
-    const greetingTimer = window.setTimeout(() => setShowGreeting(false), 1500);
-    const doorTimer = window.setTimeout(() => setDoorsOpen(true), 2000);
-    const cleanupTimer = window.setTimeout(() => setVisible(false), 3500);
+    const greetingTimer = window.setTimeout(() => setShowGreeting(false), 700);
+    const doorTimer = window.setTimeout(() => setDoorsOpen(true), 850);
+    const cleanupTimer = window.setTimeout(() => setVisible(false), 1900);
 
     return () => {
       window.clearTimeout(greetingTimer);

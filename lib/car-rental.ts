@@ -20,7 +20,8 @@ export const rentalFilters = [
   { id: "all", label: "All cars" },
   { id: "standard", label: "Normal cars" },
   { id: "offroad", label: "4×4" },
-  { id: "tourist", label: "Large tourist cars" }
+  { id: "tourist", label: "Large tourist cars" },
+  { id: "motorcycle", label: "Off-road motorcycles" }
 ] as const;
 
 export type RentalFilter = (typeof rentalFilters)[number]["id"];
@@ -38,6 +39,7 @@ export type RentalCar = {
 };
 
 const carImage = (filename: string) => `/images/cars/${encodeURIComponent(filename)}`;
+const motoImage = (filename: string) => `/images/motocycles/${encodeURIComponent(filename)}`;
 
 /**
  * Indicative daily rates, blended from published 2026 Morocco tariffs
@@ -92,8 +94,8 @@ export const rentalCars: RentalCar[] = [
     image: carImage("dacia-logan-2026.webp"),
     seats: "5 seats",
     gearbox: "Manual",
-    priceEur: 350,
-    priceMad: 3500
+    priceEur: 35,
+    priceMad: 350
   },
   {
     id: "hyundai-accent-2026",
@@ -304,13 +306,124 @@ export const rentalCars: RentalCar[] = [
     gearbox: "Automatic",
     priceEur: 170,
     priceMad: 1700
+  },
+  {
+    id: "fiat-500",
+    name: "Fiat 500",
+    category: "standard",
+    image: carImage("fiat-500.webp"),
+    seats: "4 seats",
+    gearbox: "Manual",
+    priceEur: 35,
+    priceMad: 350
+  },
+  {
+    id: "kia-sportage",
+    name: "Kia Sportage",
+    category: "offroad",
+    image: carImage("kia-sportage.webp"),
+    seats: "5 seats",
+    gearbox: "Automatic",
+    priceEur: 60,
+    priceMad: 600
+  },
+  {
+    id: "volkswagen-golf-8",
+    name: "Volkswagen Golf 8",
+    category: "standard",
+    image: carImage("volkswagen-golf-8.webp"),
+    seats: "5 seats",
+    gearbox: "Automatic",
+    priceEur: 80,
+    priceMad: 800
+  },
+  {
+    id: "volkswagen-t-roc",
+    name: "Volkswagen T-Roc",
+    category: "offroad",
+    image: carImage("volkswagen-t-roc.webp"),
+    seats: "5 seats",
+    gearbox: "Automatic",
+    priceEur: 70,
+    priceMad: 700
+  },
+  {
+    id: "fiat-scudo",
+    name: "Fiat Scudo Minibus",
+    category: "tourist",
+    image: carImage("fiat mini bus.webp"),
+    seats: "9 seats",
+    gearbox: "Automatic",
+    priceEur: 100,
+    priceMad: 1000
+  },
+  {
+    id: "cupra-formentor",
+    name: "Cupra Formentor",
+    category: "offroad",
+    image: carImage("cupra-formentor-2023-hood.webp"),
+    seats: "5 seats",
+    gearbox: "Automatic",
+    priceEur: 90,
+    priceMad: 900
+  },
+  {
+    id: "hyundai-tucson",
+    name: "Hyundai Tucson",
+    category: "offroad",
+    image: carImage("hyundai-tucson.webp"),
+    seats: "5 seats",
+    gearbox: "Automatic",
+    priceEur: 60,
+    priceMad: 600
+  },
+  {
+    id: "toyota-hilux",
+    name: "Toyota Hilux",
+    category: "offroad",
+    image: carImage("toyota-hilux.webp"),
+    seats: "5 seats",
+    gearbox: "Manual",
+    priceEur: 120,
+    priceMad: 1200
+  },
+  {
+    id: "moto-morini-x-cape",
+    name: "Moto Morini X-Cape",
+    category: "motorcycle",
+    image: motoImage("moto-morini-x-cape.webp"),
+    seats: "2 seats",
+    gearbox: "Manual",
+    priceEur: 110,
+    priceMad: 1100
+  },
+  {
+    id: "ducati-desertx",
+    name: "Ducati DesertX",
+    category: "motorcycle",
+    image: motoImage("ducati-desertx.webp"),
+    seats: "2 seats",
+    gearbox: "Manual",
+    priceEur: 150,
+    priceMad: 1500
+  },
+  {
+    id: "bmw-r1250gs",
+    name: "BMW R 1250 GS Adventure",
+    category: "motorcycle",
+    image: motoImage("bmw-r1250gs-adventure.webp"),
+    seats: "2 seats",
+    gearbox: "Manual",
+    priceEur: 150,
+    priceMad: 1500
   }
 ];
 
 export const categoryLabel: Record<RentalCategory, string> = {
   standard: "Normal car",
   offroad: "4×4",
-  tourist: "Large tourist car"
+  tourist: "Large tourist car",
+  motorcycle: "Off-road motorcycle"
 };
 
 export const getRentalCar = (id: string) => rentalCars.find((car) => car.id === id);

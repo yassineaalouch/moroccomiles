@@ -25,7 +25,6 @@ const ItineraryBuilder = dynamic(() => import("./ItineraryBuilder"), {
   loading: () => <div className="min-h-[70vh] animate-pulse bg-morocco-sand" />
 });
 const ToursCatalog = dynamic(() => import("./ToursCatalog"), {
-  ssr: false,
   loading: () => <div className="min-h-[70vh] animate-pulse bg-morocco-sand" />
 });
 const CarRentalForm = dynamic(() => import("./CarRentalForm"), {

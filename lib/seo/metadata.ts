@@ -43,7 +43,7 @@ export function buildPageMetadata({
     alt: imageAlt
   };
 
-  const documentTitle = path === "/" ? SITE_NAME : `${SITE_NAME}${path.startsWith("/") ? path : `/${path}`}`;
+  const documentTitle = title.includes(SITE_NAME) ? title : `${title} | ${SITE_NAME}`;
 
   return {
     title: { absolute: documentTitle },

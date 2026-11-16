@@ -1,6 +1,7 @@
 import type { MoroccoDestination } from "@/data/moroccoData";
+import { dayStory } from "@/lib/day-story";
 import type { Tour } from "@/lib/tours";
-import { getTourOgImage, getTourPriceFrom } from "@/lib/tours";
+import { getTourOgImage } from "@/lib/tours";
 import { faqItems } from "@/lib/seo/faq";
 import { destinationTitle, type DestinationGeo } from "@/lib/seo/geo";
 import { IDENTITY } from "@/lib/seo/identity";
@@ -220,8 +221,6 @@ export function packageTourJsonLd(tour: Tour): JsonLdNode {
   const path = `/tours/${tour.id}`;
   const url = absoluteUrl(path);
   const image = absoluteUrl(getTourOgImage(tour));
-  const price = getTourPriceFrom(tour);
-
   return {
     "@context": "https://schema.org",
     "@type": "Tour",
@@ -235,17 +234,10 @@ export function packageTourJsonLd(tour: Tour): JsonLdNode {
     touristType: ["Luxury travelers", "American travelers", "European travelers"],
     duration: tour.duration,
     provider: agencyRef,
-    offers: {
-      "@type": "Offer",
-      price: String(price),
-      priceCurrency: "USD",
-      availability: "https://schema.org/InStock",
-      url: absoluteUrl("/contact")
-    },
     destination: tour.days.map((day) => ({
       "@type": "Place",
       name: day.title,
-      description: day.description,
+      description: dayStory(day),
       image: day.image.startsWith("/") ? absoluteUrl(day.image) : day.image
     })),
     itinerary: {
@@ -256,11 +248,11 @@ export function packageTourJsonLd(tour: Tour): JsonLdNode {
         "@type": "ListItem",
         position: day.day,
         name: `Day ${day.day}: ${day.title}`,
-        description: `${day.description} ${day.metric}.`,
+        description: `${dayStory(day)} ${day.metric}.`,
         item: {
           "@type": "TouristAttraction",
           name: day.title,
-          description: day.description,
+          description: dayStory(day),
           image: day.image.startsWith("/") ? absoluteUrl(day.image) : day.image
         }
       }))

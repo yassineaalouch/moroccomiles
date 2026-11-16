@@ -1,186 +1,247 @@
 "use client";
 
-import { AnimatePresence, LayoutGroup, motion } from "framer-motion";
-import { Clock, MapPin } from "lucide-react";
+import { ChevronLeft, ChevronRight, Clock, MapPin } from "lucide-react";
 import Image from "next/image";
 import Link from "next/link";
-import { useMemo, useState } from "react";
-import { tourCategories, tours, type Tour, type TourCategory } from "@/lib/tours";
+import { useMemo, useRef, useState } from "react";
+import { DayPhotos, DayStory } from "@/components/DayPlan";
+import { getTourDurationDays, tourCategories, tours, type Tour, type TourCategory } from "@/lib/tours";
 
-const LUXURY_EASE = [0.76, 0, 0.24, 1] as const;
-
-function TourCard({
-  tour,
-  expanded,
-  onToggle
-}: {
-  tour: Tour;
-  expanded: boolean;
-  onToggle: () => void;
-}) {
+function TourCard({ tour, selected, onToggle }: { tour: Tour; selected: boolean; onToggle: () => void }) {
   return (
-    <motion.article
-      layout
-      className="overflow-hidden border border-morocco-saffron/15 bg-morocco-canvas"
-      transition={{ layout: { duration: 0.45, ease: LUXURY_EASE } }}
-    >
-      <motion.div layout="position" className="group relative aspect-[4/3] overflow-hidden">
+    <article className={`flex h-full flex-col overflow-hidden border bg-morocco-canvas ${selected ? "border-morocco-saffron" : "border-morocco-saffron/15"}`}>
+      <div className="group relative aspect-[5/3] overflow-hidden">
         <Image
           src={tour.image}
           alt={tour.title}
           fill
-          sizes="(max-width: 768px) 100vw, 33vw"
-          className="object-cover transition-transform duration-700 ease-out group-hover:scale-110"
+          sizes="320px"
+          className="object-cover transition-transform duration-700 ease-out group-hover:scale-105"
         />
-        <div className="absolute inset-0 bg-gradient-to-t from-morocco-dark/55 via-transparent to-transparent" />
-        <span className="absolute left-4 top-4 bg-morocco-sand/90 px-3 py-1.5 text-[9px] uppercase tracking-[0.28em] text-morocco-saffron">
+        <div className="absolute inset-0 bg-gradient-to-t from-morocco-dark/50 via-transparent to-transparent" />
+        <span className="absolute left-3 top-3 bg-morocco-sand/90 px-2.5 py-1 text-[9px] uppercase tracking-[0.22em] text-morocco-saffron">
           {tour.duration}
         </span>
-      </motion.div>
-
-      <motion.div layout="position" className="px-5 py-6 sm:px-6">
-        <p className="mb-2 flex items-center gap-2 text-[10px] uppercase tracking-[0.3em] text-morocco-saffron">
-          <MapPin size={12} /> {tour.tagline}
+      </div>
+      <div className="flex flex-1 flex-col px-4 py-4">
+        <p className="mb-2 line-clamp-1 flex items-center gap-1.5 text-[10px] uppercase tracking-[0.22em] text-morocco-saffron">
+          <MapPin size={11} className="shrink-0" /> {tour.tagline}
         </p>
-        <h2 className="font-serif text-2xl leading-tight text-morocco-dark">
+        <h3 className="font-serif text-xl leading-tight text-morocco-dark">
           <Link href={`/tours/${tour.id}`} className="transition-colors duration-300 hover:text-morocco-saffron">
             {tour.title}
           </Link>
-        </h2>
-        <Link
-          href={`/book?tour=${tour.id}`}
-          className="mt-5 inline-flex items-center bg-morocco-saffron px-5 py-3 text-[10px] font-bold uppercase tracking-[0.24em] text-morocco-dark transition-all duration-300 hover:brightness-110"
-        >
-          Book this tour
-        </Link>
-        <div className="mt-5 flex flex-wrap items-center gap-4">
+        </h3>
+        <div className="mt-auto flex items-center justify-between gap-3 pt-4">
           <button
             type="button"
             onClick={onToggle}
-            className="text-left text-[10px] uppercase tracking-[0.28em] text-stone-500 transition-colors duration-300 hover:text-morocco-saffron"
-            aria-expanded={expanded}
+            className="text-left text-[10px] uppercase tracking-[0.2em] text-stone-500 transition-colors duration-300 hover:text-morocco-saffron"
+            aria-expanded={selected}
           >
-            {expanded ? "Hide Itinerary Breakdown ↑" : "View Itinerary Breakdown ↓"}
+            {selected ? "Hide route" : "Route"}
           </button>
           <Link
-            href={`/tours/${tour.id}`}
-            className="text-[10px] uppercase tracking-[0.28em] text-morocco-saffron transition-colors duration-300 hover:text-morocco-dark"
+            href={`/book?tour=${tour.id}`}
+            className="text-[10px] font-bold uppercase tracking-[0.2em] text-morocco-dark transition-colors duration-300 hover:text-morocco-saffron"
           >
-            Open tour page →
+            Book
           </Link>
         </div>
-      </motion.div>
+      </div>
+    </article>
+  );
+}
 
-      <AnimatePresence initial={false}>
-        {expanded && (
-          <motion.div
-            key={`${tour.id}-itinerary`}
-            layout
-            initial={{ opacity: 0, height: 0 }}
-            animate={{ opacity: 1, height: "auto" }}
-            exit={{ opacity: 0, height: 0 }}
-            transition={{ duration: 0.45, ease: LUXURY_EASE }}
-            className="overflow-hidden border-t border-morocco-saffron/15 bg-morocco-sand"
+function TourStrip({
+  days,
+  group,
+  expandedId,
+  onToggle
+}: {
+  days: number;
+  group: Tour[];
+  expandedId: string | null;
+  onToggle: (id: string) => void;
+}) {
+  const scroller = useRef<HTMLDivElement>(null);
+  const openTour = group.find((tour) => tour.id === expandedId) ?? null;
+
+  const scrollByCard = (direction: number) => {
+    const node = scroller.current;
+    if (!node) return;
+    node.scrollBy({ left: direction * Math.round(node.clientWidth * 0.8), behavior: "smooth" });
+  };
+
+  return (
+    <section aria-labelledby={`tours-${days}-days`}>
+      <div className="mb-3 flex items-center gap-4">
+        <h3 id={`tours-${days}-days`} className="font-serif text-2xl leading-none text-morocco-dark sm:text-3xl">
+          {days} {days === 1 ? "day" : "days"}
+        </h3>
+        <span className="h-px flex-1 bg-morocco-saffron/20" aria-hidden="true" />
+        <p className="text-[10px] uppercase tracking-[0.28em] text-stone-400">{group.length}</p>
+        <div className="flex gap-1">
+          <button
+            type="button"
+            onClick={() => scrollByCard(-1)}
+            className="grid size-8 place-items-center border border-morocco-saffron/20 text-morocco-dark transition-colors duration-300 hover:border-morocco-saffron"
+            aria-label={`Scroll ${days}-day tours back`}
           >
-            <div className="space-y-0 px-5 py-6 sm:px-6">
-              <p className="mb-5 text-[10px] uppercase tracking-[0.35em] text-morocco-saffron">Day by day</p>
-              <ol className="relative space-y-6 border-l border-morocco-saffron/25 pl-6">
-                {tour.days.map((day) => (
-                  <li key={`${tour.id}-day-${day.day}`} className="relative">
-                    <span className="absolute -left-[31px] top-1 grid size-4 place-items-center rounded-full border border-morocco-saffron bg-morocco-canvas">
-                      <span className="size-1.5 rounded-full bg-morocco-saffron" />
-                    </span>
-                    <div className="grid gap-4 sm:grid-cols-[110px_1fr]">
-                      <div className="relative aspect-square overflow-hidden border border-morocco-saffron/10">
-                        <Image src={day.image} alt={day.title} fill sizes="110px" className="object-cover" />
-                      </div>
-                      <div>
-                        <p className="text-[10px] uppercase tracking-[0.28em] text-morocco-saffron">Day {day.day}</p>
-                        <h3 className="mt-1 font-serif text-xl text-morocco-dark">{day.title}</h3>
-                        <p className="mt-2 font-sans text-sm leading-relaxed tracking-wide text-stone-600">{day.description}</p>
-                        <p className="mt-3 inline-flex items-center gap-2 border border-morocco-saffron/20 bg-morocco-canvas px-3 py-1.5 text-[10px] uppercase tracking-[0.18em] text-morocco-saffron">
-                          <Clock size={12} /> {day.metric}
-                        </p>
-                      </div>
-                    </div>
-                  </li>
-                ))}
-              </ol>
-            </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
-    </motion.article>
+            <ChevronLeft size={16} />
+          </button>
+          <button
+            type="button"
+            onClick={() => scrollByCard(1)}
+            className="grid size-8 place-items-center border border-morocco-saffron/20 text-morocco-dark transition-colors duration-300 hover:border-morocco-saffron"
+            aria-label={`Scroll ${days}-day tours forward`}
+          >
+            <ChevronRight size={16} />
+          </button>
+        </div>
+      </div>
+
+      <div
+        ref={scroller}
+        className="flex snap-x snap-mandatory gap-4 overflow-x-auto overscroll-x-contain pb-2 [scrollbar-color:rgba(196,145,58,0.45)_transparent] [scrollbar-width:thin]"
+        tabIndex={0}
+        aria-label={`${days}-day tours`}
+      >
+        {group.map((tour) => (
+          <div key={tour.id} className="w-[78vw] shrink-0 snap-start sm:w-[300px]">
+            <TourCard tour={tour} selected={expandedId === tour.id} onToggle={() => onToggle(tour.id)} />
+          </div>
+        ))}
+      </div>
+
+      {openTour && (
+        <div className="mt-3 border border-morocco-saffron/15 bg-morocco-canvas px-4 py-4 sm:px-5">
+          <p className="text-[10px] uppercase tracking-[0.28em] text-morocco-saffron">{openTour.title}</p>
+          <ol className="mt-3 grid gap-3 sm:grid-cols-2">
+            {openTour.days.map((day) => (
+              <li key={`${openTour.id}-day-${day.day}`} className="border-l border-morocco-saffron/30 pl-3">
+                <p className="text-[10px] uppercase tracking-[0.2em] text-stone-400">Day {day.day}</p>
+                <p className="mt-1 font-serif text-base leading-snug text-morocco-dark">{day.title}</p>
+                <DayStory day={day} />
+                <DayPhotos title={day.title} fallback={day.image} />
+                <p className="mt-3 inline-flex items-center gap-1.5 text-[10px] uppercase tracking-[0.16em] text-morocco-saffron">
+                  <Clock size={11} /> {day.metric}
+                </p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      )}
+    </section>
   );
 }
 
 export default function ToursCatalog() {
   const [filter, setFilter] = useState<TourCategory | "all">("all");
+  const [dayFilter, setDayFilter] = useState<number | "all">("all");
   const [expandedId, setExpandedId] = useState<string | null>(null);
 
-  const visibleTours = useMemo(
+  const categoryTours = useMemo(
     () => (filter === "all" ? tours : tours.filter((tour) => tour.category === filter)),
     [filter]
   );
 
+  const availableDays = useMemo(() => {
+    const days = new Set(categoryTours.map((tour) => getTourDurationDays(tour)));
+    return [...days].sort((left, right) => left - right);
+  }, [categoryTours]);
+
+  const dayGroups = useMemo(() => {
+    const source = dayFilter === "all" ? categoryTours : categoryTours.filter((tour) => getTourDurationDays(tour) === dayFilter);
+    const grouped = new Map<number, Tour[]>();
+    for (const tour of source) {
+      const days = getTourDurationDays(tour);
+      const list = grouped.get(days);
+      if (list) list.push(tour);
+      else grouped.set(days, [tour]);
+    }
+    return [...grouped.entries()].sort(([left], [right]) => left - right);
+  }, [categoryTours, dayFilter]);
+
+  const toggleTour = (id: string) => setExpandedId((current) => (current === id ? null : id));
+
   return (
-    <section className="bg-morocco-sand px-5 py-20 text-morocco-dark sm:px-8 sm:py-28 lg:px-12">
+    <section className="bg-morocco-sand px-5 py-14 text-morocco-dark sm:px-8 sm:py-20 lg:px-12">
       <div className="mx-auto max-w-[1500px]">
-        <div className="mb-12 grid gap-8 lg:grid-cols-[1.1fr_.9fr] lg:items-end">
+        <div className="mb-8 flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
           <div>
-            <p className="mb-4 text-[10px] uppercase tracking-[0.4em] text-morocco-saffron">Recommended passages</p>
-            <h2 className="font-serif text-5xl leading-none sm:text-6xl">Fifteen curated roads through Morocco.</h2>
+            <p className="mb-3 text-[10px] uppercase tracking-[0.4em] text-morocco-saffron">Recommended passages</p>
+            <h2 className="font-serif text-4xl leading-none sm:text-5xl">{tours.length} roads through Morocco.</h2>
           </div>
-          <p className="max-w-xl font-sans text-sm leading-relaxed tracking-wide text-stone-600 lg:justify-self-end">
-            Filter by atmosphere, then open any journey for a day-by-day cultural briefing—without leaving the page.
+          <p className="max-w-md font-sans text-sm leading-relaxed text-stone-500">
+            Scroll each length sideways.{" "}
+            <Link href="/itinerary-builder" className="text-morocco-dark underline decoration-morocco-saffron/50 underline-offset-4 transition-colors hover:text-morocco-saffron">
+              Build your own tour
+            </Link>
           </p>
         </div>
 
-        <div className="mb-12 flex flex-wrap gap-2 border border-morocco-saffron/10 bg-morocco-canvas p-2">
-          {tourCategories.map((category) => {
-            const active = filter === category.id;
-            return (
-              <button
-                key={category.id}
-                type="button"
-                onClick={() => {
-                  setFilter(category.id);
-                  setExpandedId(null);
-                }}
-                className={`px-4 py-3 font-serif text-sm tracking-wide transition-all duration-300 sm:px-6 sm:text-base ${
-                  active
-                    ? "bg-morocco-saffron text-morocco-dark"
-                    : "text-stone-600 hover:bg-morocco-sand hover:text-morocco-dark"
-                }`}
-              >
-                {category.label}
-              </button>
-            );
-          })}
+        <div className="mb-8 space-y-3 border-y border-morocco-saffron/15 py-3">
+          <div className="flex gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" aria-label="Filter by atmosphere">
+            {tourCategories.map((category) => {
+              const active = filter === category.id;
+              return (
+                <button
+                  key={category.id}
+                  type="button"
+                  onClick={() => {
+                    const nextTours = category.id === "all" ? tours : tours.filter((tour) => tour.category === category.id);
+                    setFilter(category.id);
+                    setExpandedId(null);
+                    setDayFilter((current) => (current === "all" || nextTours.some((tour) => getTourDurationDays(tour) === current) ? current : "all"));
+                  }}
+                  className={`shrink-0 px-3 py-1.5 text-[11px] uppercase tracking-[0.18em] transition-colors duration-300 ${
+                    active ? "text-morocco-dark" : "text-stone-400 hover:text-morocco-dark"
+                  }`}
+                >
+                  <span className={active ? "border-b border-morocco-saffron pb-0.5" : ""}>{category.label}</span>
+                </button>
+              );
+            })}
+          </div>
+          <div className="flex items-center gap-2" aria-label="Filter by length">
+            <button
+              type="button"
+              onClick={() => {
+                setDayFilter("all");
+                setExpandedId(null);
+              }}
+              className={`shrink-0 px-2.5 py-1 text-[11px] uppercase tracking-[0.16em] transition-colors duration-300 ${
+                dayFilter === "all" ? "bg-morocco-dark text-morocco-sand" : "text-stone-400 hover:text-morocco-dark"
+              }`}
+            >
+              All
+            </button>
+            <div className="flex gap-1 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+              {availableDays.map((days) => (
+                <button
+                  key={days}
+                  type="button"
+                  onClick={() => {
+                    setDayFilter(days);
+                    setExpandedId(null);
+                  }}
+                  className={`shrink-0 px-2.5 py-1 text-[11px] tabular-nums tracking-wide transition-colors duration-300 ${
+                    dayFilter === days ? "bg-morocco-dark text-morocco-sand" : "text-stone-500 hover:text-morocco-dark"
+                  }`}
+                >
+                  {days}
+                </button>
+              ))}
+            </div>
+          </div>
         </div>
 
-        <LayoutGroup>
-          <motion.div layout className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
-            <AnimatePresence mode="popLayout">
-              {visibleTours.map((tour) => (
-                <motion.div
-                  key={tour.id}
-                  layout
-                  initial={{ opacity: 0, y: 18 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 12 }}
-                  transition={{ duration: 0.35, ease: LUXURY_EASE }}
-                >
-                  <TourCard
-                    tour={tour}
-                    expanded={expandedId === tour.id}
-                    onToggle={() => setExpandedId((current) => (current === tour.id ? null : tour.id))}
-                  />
-                </motion.div>
-              ))}
-            </AnimatePresence>
-          </motion.div>
-        </LayoutGroup>
+        <div className="space-y-10">
+          {dayGroups.map(([days, group]) => (
+            <TourStrip key={days} days={days} group={group} expandedId={expandedId} onToggle={toggleTour} />
+          ))}
+        </div>
       </div>
     </section>
   );

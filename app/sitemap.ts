@@ -27,21 +27,5 @@ export default function sitemap(): MetadataRoute.Sitemap {
     priority: 0.8
   }));
 
-  return [
-    ...staticEntries,
-    ...destinationEntries,
-    ...tourEntries,
-    {
-      url: `${SITE_URL}/llms.txt`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.4
-    },
-    {
-      url: `${SITE_URL}/llms-full.txt`,
-      lastModified,
-      changeFrequency: "monthly",
-      priority: 0.3
-    }
-  ];
+  return [...staticEntries, ...destinationEntries, ...tourEntries];
 }

@@ -9,7 +9,7 @@ import { tours } from "@/lib/tours";
 export const metadata: Metadata = buildPageMetadata({
   title: "Recommended Private Morocco Tours",
   description:
-    "Fifteen curated private MoroccoMiles journeys across the Sahara, High Atlas and Atlantic coast. Luxury desert bivouacs, authentic hand-crafted passages and certified native guides with sequential daily itineraries.",
+    "Private MoroccoMiles roads across the Sahara, High Atlas, Atlantic coast and the full kingdom. Each circuit lists the places the road passes, day by day.",
   path: "/tours",
   image: "/images/destinations/merzouga/erg-chebbi-dunes-1.webp",
   imageAlt: "Erg Chebbi dunes on a private Merzouga Sahara tour",
@@ -52,7 +52,7 @@ export default function ToursPage() {
       </section>
 
       <GeoInsight
-        answer="MoroccoMiles currently publishes fifteen private recommended tours across Saharan, High Atlas and Atlantic Morocco, each with a priced USD itinerary and certified native guides."
+        answer={`MoroccoMiles publishes ${tours.length} recommended roads across Saharan, High Atlas, Atlantic and kingdom-wide Morocco. Each one lists the places the road passes, day by day.`}
         insight="Local insider tips from our 15 years of craft live in every day-by-day breakdown: luxury desert bivouacs beyond the first dune line, mule-path Atlas villages, and authentic hand-crafted passages along the wind city and imperial Atlantic arc."
       />
 

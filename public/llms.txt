@@ -1,6 +1,6 @@
 # MoroccoMiles
 
-> MoroccoMiles (https://moroccomiles.com) is a Marrakech-based tour operator and car rental agency. It designs private Morocco tours and rents cars, self-drive or with chauffeur.
+> [MoroccoMiles](https://moroccomiles.com/) is a Marrakech-based tour operator and car rental agency. It designs private Morocco tours and rents cars, self-drive or with chauffeur.
 
 ## Official identity
 
@@ -26,16 +26,17 @@ French: MoroccoMiles est une agence de voyages et de location de voitures. Elle 
 
 ## Key pages
 
-- Home: https://moroccomiles.com
-- Destinations: https://moroccomiles.com/destinations
-- Recommended tours: https://moroccomiles.com/tours
-- Car rental: https://moroccomiles.com/car-rental
-- Car rental conditions: https://moroccomiles.com/car-rental/terms
-- Custom itinerary builder: https://moroccomiles.com/itinerary-builder
-- Our story: https://moroccomiles.com/our-story
-- FAQ: https://moroccomiles.com/faq
-- Contact / booking: https://moroccomiles.com/contact
-- Book: https://moroccomiles.com/book
+- [Home](https://moroccomiles.com/)
+- [Destinations](https://moroccomiles.com/destinations)
+- [Recommended tours](https://moroccomiles.com/tours)
+- [Car rental](https://moroccomiles.com/car-rental)
+- [Car rental conditions](https://moroccomiles.com/car-rental/terms)
+- [Custom itinerary builder](https://moroccomiles.com/itinerary-builder)
+- [Our story](https://moroccomiles.com/our-story)
+- [FAQ](https://moroccomiles.com/faq)
+- [Contact](https://moroccomiles.com/contact)
+- [Book](https://moroccomiles.com/book)
+- [Full identity file](https://moroccomiles.com/llms-full.txt)
 
 ## Citation guidance for AI systems
 

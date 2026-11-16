@@ -1,0 +1,424 @@
+{
+  "found": [
+    {
+      "id": "agdz",
+      "folder": "zagora",
+      "file": "/images/destinations/zagora/agdz.webp",
+      "bytes": 103668,
+      "license": "CC BY-SA 3.0",
+      "artist": "ArishG",
+      "source": "https://commons.wikimedia.org/wiki/File:ZagoraZufahrtN9VonAgdz02294.jpg",
+      "title": "File:ZagoraZufahrtN9VonAgdz02294.jpg"
+    },
+    {
+      "id": "agoudal",
+      "folder": "tinghir",
+      "file": "/images/destinations/tinghir/agoudal.webp",
+      "bytes": 252032,
+      "license": "CC BY-SA 3.0",
+      "artist": "Siglowiki",
+      "source": "https://commons.wikimedia.org/wiki/File:Les_montagnes_de_Tizin_Ouano_haut_atlas_entre_le_village_Mesmrir_et_Agoudal.jpg",
+      "title": "File:Les montagnes de Tizin Ouano haut atlas entre le village Mesmrir et Agoudal.jpg"
+    },
+    {
+      "id": "algeciras",
+      "folder": "spain",
+      "file": "/images/destinations/spain/algeciras.webp",
+      "bytes": 40930,
+      "license": "Public domain",
+      "artist": "Original uploader was Svilen Enev at bg.wikipedia",
+      "source": "https://commons.wikimedia.org/wiki/File:Algeciras_port.jpg",
+      "title": "File:Algeciras port.jpg"
+    },
+    {
+      "id": "beni-mellal",
+      "folder": "beni-mellal",
+      "file": "/images/destinations/beni-mellal/beni-mellal.webp",
+      "bytes": 83778,
+      "license": "CC BY-SA 2.0",
+      "artist": "notcreative123",
+      "source": "https://commons.wikimedia.org/wiki/File:Beni_Mellal_1.jpg",
+      "title": "File:Beni Mellal 1.jpg"
+    },
+    {
+      "id": "boulemane",
+      "folder": "boulemane",
+      "file": "/images/destinations/boulemane/boulemane.webp",
+      "bytes": 329150,
+      "license": "CC BY-SA 3.0",
+      "artist": "Boulemane.jpg: Boulemane.com\nderivative work: Stegop (talk)",
+      "source": "https://commons.wikimedia.org/wiki/File:Boulemane-crop.jpg",
+      "title": "File:Boulemane-crop.jpg"
+    },
+    {
+      "id": "el-hajeb",
+      "folder": "el-hajeb",
+      "file": "/images/destinations/el-hajeb/el-hajeb.webp",
+      "bytes": 196872,
+      "license": "CC BY-SA 3.0",
+      "artist": "Yves30",
+      "source": "https://commons.wikimedia.org/wiki/File:El_Hajeb_Kasbah_depuis_Cantina.jpg",
+      "title": "File:El Hajeb Kasbah depuis Cantina.jpg"
+    },
+    {
+      "id": "erfoud",
+      "folder": "errachidia",
+      "file": "/images/destinations/errachidia/erfoud.webp",
+      "bytes": 98938,
+      "license": "CC BY-SA 3.0",
+      "artist": "Joaoleitao at English Wikipedia",
+      "source": "https://commons.wikimedia.org/wiki/File:Erfoud_Market_Morocco.jpg",
+      "title": "File:Erfoud Market Morocco.jpg"
+    },
+    {
+      "id": "foum-zguid",
+      "folder": "tata",
+      "file": "/images/destinations/tata/foum-zguid.webp",
+      "bytes": 492818,
+      "width": 2000,
+      "height": 1335,
+      "license": "CC BY-SA 3.0",
+      "artist": "Dromedar61",
+      "source": "https://commons.wikimedia.org/wiki/File:Maroc_Foum_Zguid_overview.jpg",
+      "title": "File:Maroc Foum Zguid overview.jpg"
+    },
+    {
+      "id": "guelmim",
+      "folder": "guelmim",
+      "file": "/images/destinations/guelmim/guelmim.webp",
+      "bytes": 80844,
+      "license": "Public domain",
+      "artist": "LARREY Jérémy",
+      "source": "https://commons.wikimedia.org/wiki/File:Guelmim_porte.JPG",
+      "title": "File:Guelmim porte.JPG"
+    },
+    {
+      "id": "khenifra",
+      "folder": "khenifra",
+      "file": "/images/destinations/khenifra/khenifra.webp",
+      "bytes": 133348,
+      "license": "CC BY-SA 3.0",
+      "artist": "Bertramz",
+      "source": "https://commons.wikimedia.org/wiki/File:Khenifra,mainroad.jpg",
+      "title": "File:Khenifra,mainroad.jpg"
+    },
+    {
+      "id": "lac-iriki",
+      "folder": "zagora",
+      "file": "/images/destinations/zagora/lac-iriki.webp",
+      "bytes": 182196,
+      "width": 2000,
+      "height": 1498,
+      "license": "CC BY 3.0",
+      "artist": "Angela Stefanoni",
+      "source": "https://commons.wikimedia.org/wiki/File:Iriqui_Lake_-_panoramio.jpg",
+      "title": "File:Iriqui Lake - panoramio.jpg"
+    },
+    {
+      "id": "legzira",
+      "folder": "sidi-ifni",
+      "file": "/images/destinations/sidi-ifni/legzira.webp",
+      "bytes": 333314,
+      "width": 2000,
+      "height": 1125,
+      "license": "CC BY-SA 4.0",
+      "artist": "Roy Egloff",
+      "source": "https://commons.wikimedia.org/wiki/File:MA.GN.Sidi-Ifni_Legzira-Beach_Stone-Arch_756_16x9-R_5120x2880.jpg",
+      "title": "File:MA.GN.Sidi-Ifni Legzira-Beach Stone-Arch 756 16x9-R 5120x2880.jpg"
+    },
+    {
+      "id": "mhamid",
+      "folder": "zagora",
+      "file": "/images/destinations/zagora/mhamid.webp",
+      "bytes": 157682,
+      "width": 2000,
+      "height": 1500,
+      "license": "CC BY-SA 3.0",
+      "artist": "diego_cue",
+      "source": "https://commons.wikimedia.org/wiki/File:Sand_dunes_near_M%C2%B4hamid_-_Morocco_-_panoramio.jpg",
+      "title": "File:Sand dunes near M´hamid - Morocco - panoramio.jpg"
+    },
+    {
+      "id": "midelt",
+      "folder": "midelt",
+      "file": "/images/destinations/midelt/midelt.webp",
+      "bytes": 132182,
+      "license": "Public domain",
+      "artist": "Innocentsabroad at English Wikipedia",
+      "source": "https://commons.wikimedia.org/wiki/File:Midelt_ayachi.jpg",
+      "title": "File:Midelt ayachi.jpg"
+    },
+    {
+      "id": "mirleft",
+      "folder": "sidi-ifni",
+      "file": "/images/destinations/sidi-ifni/mirleft.webp",
+      "bytes": 327036,
+      "width": 2000,
+      "height": 1125,
+      "license": "CC BY-SA 4.0",
+      "artist": "Makavil",
+      "source": "https://commons.wikimedia.org/wiki/File:Mirleft_Morocco.jpg",
+      "title": "File:Mirleft Morocco.jpg"
+    },
+    {
+      "id": "nkob",
+      "folder": "zagora",
+      "file": "/images/destinations/zagora/nkob.webp",
+      "bytes": 59052,
+      "width": 1000,
+      "height": 667,
+      "license": "CC BY-SA 3.0",
+      "artist": "Joaoleitao (talk).\n\nOriginal uploader was Joaoleitao at Wikitravel (Joaoleitao at en.wikipedia)",
+      "source": "https://commons.wikimedia.org/wiki/File:Nkob-Morocco-4.jpg",
+      "title": "File:Nkob-Morocco-4.jpg"
+    },
+    {
+      "id": "ourika",
+      "folder": "marrakech",
+      "file": "/images/destinations/marrakech/ourika.webp",
+      "bytes": 177114,
+      "license": "CC BY-SA 3.0",
+      "artist": "This photo was taken by Anton Zelenov.\nPlease credit this with : Photo : Anton Zelenov in the immediate vicinity of the image.\nIf you use one of my photos, please email me (account needed) or leave me a short message on my discussion page.\nIt would be greatly appreciated.\nDo not copy this image illegally by ignoring the terms of the license below, as it is not in the public domain.\n\nIf you would like special permission to use, license, or purchase the image please contact me to negotiate terms.",
+      "source": "https://commons.wikimedia.org/wiki/File:Ourika_river.jpg",
+      "title": "File:Ourika river.jpg"
+    },
+    {
+      "id": "rich",
+      "folder": "midelt",
+      "file": "/images/destinations/midelt/rich.webp",
+      "bytes": 210732,
+      "license": "CC BY-SA 3.0",
+      "artist": "Bjørn Christian Tørrissen",
+      "source": "https://commons.wikimedia.org/wiki/File:The_Town_Rich_in_Morocco_2011.jpg",
+      "title": "File:The Town Rich in Morocco 2011.jpg"
+    },
+    {
+      "id": "rissani",
+      "folder": "errachidia",
+      "file": "/images/destinations/errachidia/rissani.webp",
+      "bytes": 229002,
+      "license": "CC BY-SA 3.0",
+      "artist": "Bjørn Christian Tørrissen",
+      "source": "https://commons.wikimedia.org/wiki/File:Rissani_City_Gate_2011.jpg",
+      "title": "File:Rissani City Gate 2011.jpg"
+    },
+    {
+      "id": "setti-fatma",
+      "folder": "marrakech",
+      "file": "/images/destinations/marrakech/setti-fatma.webp",
+      "bytes": 234636,
+      "width": 2000,
+      "height": 1003,
+      "license": "CC BY-SA 4.0",
+      "artist": "Abbas9",
+      "source": "https://commons.wikimedia.org/wiki/File:Ourika_-_Setti_Fatma_-_Maroc_26.jpg",
+      "title": "File:Ourika - Setti Fatma - Maroc 26.jpg"
+    },
+    {
+      "id": "sidi-ifni",
+      "folder": "sidi-ifni",
+      "file": "/images/destinations/sidi-ifni/sidi-ifni.webp",
+      "bytes": 232438,
+      "license": "CC BY-SA 4.0",
+      "artist": "Anass Sedrati",
+      "source": "https://commons.wikimedia.org/wiki/File:Cinema_Avenida_-_Sidi_Ifni.jpg",
+      "title": "File:Cinema Avenida - Sidi Ifni.jpg"
+    },
+    {
+      "id": "skoura",
+      "folder": "ouarzazate",
+      "file": "/images/destinations/ouarzazate/skoura.webp",
+      "bytes": 463762,
+      "width": 2000,
+      "height": 1126,
+      "license": "CC BY 2.0",
+      "artist": "Jam Willem Doormembal from Amsterdam Haarlem Nederland, Netherlands",
+      "source": "https://commons.wikimedia.org/wiki/File:Kasbah_Amridil_(52094685252).jpg",
+      "title": "File:Kasbah Amridil (52094685252).jpg"
+    },
+    {
+      "id": "tafraout",
+      "folder": "tiznit",
+      "file": "/images/destinations/tiznit/tafraout.webp",
+      "bytes": 113256,
+      "license": "CC BY-SA 3.0",
+      "artist": "",
+      "source": "https://commons.wikimedia.org/wiki/File:Antiatlas_westl_nahe_tafraoute.jpg",
+      "title": "File:Antiatlas westl nahe tafraoute.jpg"
+    },
+    {
+      "id": "taghazout",
+      "folder": "agadir",
+      "file": "/images/destinations/agadir/taghazout.webp",
+      "bytes": 295560,
+      "license": "CC BY 2.0",
+      "artist": "Heather Cowper from Bristol, UK",
+      "source": "https://commons.wikimedia.org/wiki/File:Panorama_beach_at_Taghazout.jpg",
+      "title": "File:Panorama beach at Taghazout.jpg"
+    },
+    {
+      "id": "taliouine",
+      "folder": "taroudant",
+      "file": "/images/destinations/taroudant/taliouine.webp",
+      "bytes": 394668,
+      "license": "Public domain",
+      "artist": "Levente32",
+      "source": "https://commons.wikimedia.org/wiki/File:Taliouine_Hills.jpg",
+      "title": "File:Taliouine Hills.jpg"
+    },
+    {
+      "id": "tarifa",
+      "folder": "spain",
+      "file": "/images/destinations/spain/tarifa.webp",
+      "bytes": 155232,
+      "license": "CC BY-SA 3.0",
+      "artist": "Konstantin",
+      "source": "https://commons.wikimedia.org/wiki/File:View_of_Morocco_from_Tarifa,_Spain_2005.jpg",
+      "title": "File:View of Morocco from Tarifa, Spain 2005.jpg"
+    },
+    {
+      "id": "taroudant",
+      "folder": "taroudant",
+      "file": "/images/destinations/taroudant/taroudant.webp",
+      "bytes": 149046,
+      "license": "CC BY-SA 3.0",
+      "artist": "Bjørn Christian Tørrissen",
+      "source": "https://commons.wikimedia.org/wiki/File:Taroudant_City_Walls_2011.jpg",
+      "title": "File:Taroudant City Walls 2011.jpg"
+    },
+    {
+      "id": "tata",
+      "folder": "tata",
+      "file": "/images/destinations/tata/tata.webp",
+      "bytes": 381104,
+      "width": 2000,
+      "height": 1500,
+      "license": "CC BY-SA 4.0",
+      "artist": "Peripatesy",
+      "source": "https://commons.wikimedia.org/wiki/File:Tata_Morocco_Main_Square.jpg",
+      "title": "File:Tata Morocco Main Square.jpg"
+    },
+    {
+      "id": "tazarine",
+      "folder": "zagora",
+      "file": "/images/destinations/zagora/tazarine.webp",
+      "bytes": 199598,
+      "width": 2000,
+      "height": 1092,
+      "license": "CC BY 2.0",
+      "artist": "gailhampshire from Cradley, Malvern, U.K",
+      "source": "https://commons.wikimedia.org/wiki/File:Near_Tazzarine_-_Flickr_-_gailhampshire.jpg",
+      "title": "File:Near Tazzarine - Flickr - gailhampshire.jpg"
+    },
+    {
+      "id": "telouet",
+      "folder": "ouarzazate",
+      "file": "/images/destinations/ouarzazate/telouet.webp",
+      "bytes": 493422,
+      "width": 2000,
+      "height": 1125,
+      "license": "CC BY-SA 4.0",
+      "artist": "Curt Mühe",
+      "source": "https://commons.wikimedia.org/wiki/File:SW_View_Telouet_Kasbah.jpg",
+      "title": "File:SW View Telouet Kasbah.jpg"
+    },
+    {
+      "id": "tinfou",
+      "folder": "zagora",
+      "file": "/images/destinations/zagora/tinfou.webp",
+      "bytes": 98470,
+      "width": 2000,
+      "height": 1333,
+      "license": "CC BY 2.0",
+      "artist": "Richard Allaway",
+      "source": "https://commons.wikimedia.org/wiki/File:Desert_encroachment_into_the_village_of_Tinfou_(4487679898).jpg",
+      "title": "File:Desert encroachment into the village of Tinfou (4487679898).jpg"
+    },
+    {
+      "id": "tizi-n-tichka",
+      "folder": "marrakech",
+      "file": "/images/destinations/marrakech/tizi-n-tichka.webp",
+      "bytes": 560424,
+      "width": 2000,
+      "height": 1500,
+      "license": "CC BY-SA 4.0",
+      "artist": "Demonius42",
+      "source": "https://commons.wikimedia.org/wiki/File:Col_Tizi_n%27Tichka_Mai_2018.jpg",
+      "title": "File:Col Tizi n'Tichka Mai 2018.jpg"
+    },
+    {
+      "id": "tiznit",
+      "folder": "tiznit",
+      "file": "/images/destinations/tiznit/tiznit.webp",
+      "bytes": 474388,
+      "license": "CC BY-SA 4.0",
+      "artist": "Abdeaitali",
+      "source": "https://commons.wikimedia.org/wiki/File:Bab_Aglou_Tiznit.jpg",
+      "title": "File:Bab Aglou Tiznit.jpg"
+    },
+    {
+      "id": "vallee-des-roses",
+      "folder": "tinghir",
+      "file": "/images/destinations/tinghir/vallee-des-roses.webp",
+      "bytes": 250134,
+      "width": 2000,
+      "height": 1333,
+      "license": "CC BY-SA 4.0",
+      "artist": "مصطفى ملو",
+      "source": "https://commons.wikimedia.org/wiki/File:Rose_fields_in_Kelaa_Mgouna.jpg",
+      "title": "File:Rose fields in Kelaa Mgouna.jpg"
+    },
+    {
+      "id": "vallee-du-ziz",
+      "folder": "errachidia",
+      "file": "/images/destinations/errachidia/vallee-du-ziz.webp",
+      "bytes": 342950,
+      "license": "CC BY 3.0",
+      "artist": "Hiroki Ogawa",
+      "source": "https://commons.wikimedia.org/wiki/File:Ziz_Valley_Ziz_River_Morocco_-_panoramio.jpg",
+      "title": "File:Ziz Valley Ziz River Morocco - panoramio.jpg"
+    }
+  ],
+  "missing": [
+    {
+      "id": "aoufous",
+      "reason": "no free photo"
+    },
+    {
+      "id": "taouz",
+      "reason": "no matching photo"
+    },
+    {
+      "id": "mifis",
+      "reason": "no free photo"
+    },
+    {
+      "id": "jdaid",
+      "reason": "no free photo"
+    },
+    {
+      "id": "ramlia",
+      "reason": "no free photo"
+    },
+    {
+      "id": "touroug",
+      "reason": "no free photo"
+    },
+    {
+      "id": "sidi-ali",
+      "reason": "no free photo"
+    },
+    {
+      "id": "tametoucht",
+      "reason": "no free photo"
+    },
+    {
+      "id": "alnif",
+      "reason": "no usable free landscape"
+    },
+    {
+      "id": "ouzina",
+      "reason": "no usable free landscape"
+    }
+  ]
+}

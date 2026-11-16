@@ -57,7 +57,7 @@ export default function HomePage() {
       <main className="overflow-hidden bg-morocco-sand">
       <section className="relative min-h-screen">
         <Image
-          src="https://images.unsplash.com/photo-1489493585363-d69421e0edd3?auto=format&fit=crop&fm=webp&w=1600&q=70"
+          src="/images/pages%20images/home%20page/golden-dunes-and-camel-caravan.webp"
           alt="A caravan crossing the golden dunes of the Moroccan Sahara"
           fill
           priority
@@ -84,7 +84,7 @@ export default function HomePage() {
               </Link>
             </div>
           </div>
-          <a href="#story" aria-label="Scroll to discover" className="absolute bottom-8 right-8 hidden animate-bounce rounded-full border border-morocco-sand/25 p-4 text-morocco-sand transition-all duration-300 hover:border-morocco-saffron hover:text-morocco-saffron lg:block">
+          <a href="#story" aria-label="Scroll to discover" className="absolute bottom-8 right-8 hidden animate-scroll-cue rounded-full border border-morocco-sand/25 p-4 text-morocco-sand transition-colors duration-300 hover:border-morocco-saffron hover:text-morocco-saffron lg:block">
             <ArrowDown size={18} />
           </a>
         </div>

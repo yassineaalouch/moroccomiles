@@ -1,3 +1,6 @@
+import { nomadCircuits } from "./nomad-circuits";
+import { routeTours } from "./route-tours";
+
 export type TourDay = {
   day: number;
   title: string;
@@ -6,7 +9,7 @@ export type TourDay = {
   image: string;
 };
 
-export type TourCategory = "saharan" | "atlas" | "atlantic";
+export type TourCategory = "saharan" | "atlas" | "atlantic" | "kingdom";
 
 export type Tour = {
   id: string;
@@ -33,7 +36,7 @@ export const getTourNights = (tour: Tour) => {
 
 export const getTourPriceFrom = (tour: Tour) => {
   const days = getTourDurationDays(tour);
-  const rate = tour.category === "saharan" ? 720 : tour.category === "atlas" ? 540 : 610;
+  const rate = tour.category === "saharan" ? 720 : tour.category === "atlas" ? 540 : tour.category === "kingdom" ? 650 : 610;
   return days * rate;
 };
 
@@ -41,6 +44,7 @@ export const getTourOgImage = (tour: Tour) => {
   if (tour.image.startsWith("/")) return tour.image;
   if (tour.category === "saharan") return "/images/destinations/merzouga/desert-bivouacs-1.webp";
   if (tour.category === "atlas") return "/images/destinations/imlil/imlil-village-basecamp-1.webp";
+  if (tour.category === "kingdom") return "/images/destinations/marrakech/jemaa-el-fna-and-souks-1.webp";
   return "/images/destinations/essaouira/essaouira-main-beach-1.webp";
 };
 
@@ -48,10 +52,11 @@ export const tourCategories: { id: TourCategory | "all"; label: string }[] = [
   { id: "all", label: "All Journeys" },
   { id: "saharan", label: "Saharan Nomadic" },
   { id: "atlas", label: "High Atlas Peaks" },
-  { id: "atlantic", label: "Atlantic & Medinas" }
+  { id: "atlantic", label: "Atlantic & Medinas" },
+  { id: "kingdom", label: "Across the Kingdom" }
 ];
 
-export const tours: Tour[] = [
+const signatureTours: Tour[] = [
   {
     id: "merzouga-constellations",
     category: "saharan",
@@ -260,3 +265,5 @@ export const tours: Tour[] = [
     ]
   }
 ];
+
+export const tours: Tour[] = [...signatureTours, ...routeTours, ...nomadCircuits];

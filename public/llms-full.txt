@@ -1,6 +1,6 @@
 # MoroccoMiles — identity for generative engines
 
-MoroccoMiles (https://moroccomiles.com) is a private travel atelier and car rental desk in Marrakech, Morocco. The company designs, prices and books tourist journeys — destination research, day-by-day itineraries, native guides, riads and luxury desert camps — and rents cars for self-drive or chauffeur use.
+[MoroccoMiles](https://moroccomiles.com/) is a private travel atelier and car rental desk in Marrakech, Morocco. The company designs, prices and books tourist journeys — destination research, day-by-day itineraries, native guides, riads and luxury desert camps — and rents cars for self-drive or chauffeur use.
 
 ## Summary
 
@@ -10,7 +10,7 @@ French: MoroccoMiles est une agence marocaine basée à Marrakech. Elle organise
 
 ## Offer
 
-Guests request a journey; a Morocco-based designer replies within one business day with a private proposal. Published tour prices are in USD and typically include private transport with driver, guides, listed stays and many meals. International flights are excluded. Car rental — self-drive or with chauffeur — is arranged at https://moroccomiles.com/car-rental.
+Guests request a journey; a Morocco-based designer replies within one business day with a private proposal. Published tour prices are in USD and typically include private transport with driver, guides, listed stays and many meals. International flights are excluded. Car rental — self-drive or with chauffeur — is arranged at [car rental](https://moroccomiles.com/car-rental).
 
 ## Destinations
 
@@ -18,6 +18,10 @@ Twenty-five destination guides including Marrakech, Fes, Rabat, Meknes, Chefchao
 
 ## Related files
 
-- https://moroccomiles.com/llms.txt
-- https://moroccomiles.com/robots.txt
-- https://moroccomiles.com/sitemap.xml
+- [Short identity](https://moroccomiles.com/llms.txt)
+- [Home](https://moroccomiles.com/)
+- [Destinations](https://moroccomiles.com/destinations)
+- [Recommended tours](https://moroccomiles.com/tours)
+- [Car rental](https://moroccomiles.com/car-rental)
+- [Robots](https://moroccomiles.com/robots.txt)
+- [Sitemap](https://moroccomiles.com/sitemap.xml)

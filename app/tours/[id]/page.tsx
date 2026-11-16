@@ -3,10 +3,11 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ArrowLeft, Clock } from "lucide-react";
+import { DayPhotos, DayStory } from "@/components/DayPlan";
 import { GeoInsight } from "@/components/GeoInsight";
 import { JsonLd } from "@/components/JsonLd";
 import { breadcrumbJsonLd, buildPageMetadata, packageTourJsonLd } from "@/lib/seo";
-import { getTour, getTourOgImage, getTourPriceFrom, tours } from "@/lib/tours";
+import { getTour, getTourOgImage, tours } from "@/lib/tours";
 
 type PageProps = {
   params: { id: string };
@@ -15,7 +16,8 @@ type PageProps = {
 const categoryLabel: Record<string, string> = {
   saharan: "Saharan Nomadic",
   atlas: "High Atlas Peaks",
-  atlantic: "Atlantic & Medinas"
+  atlantic: "Atlantic & Medinas",
+  kingdom: "Across the Kingdom"
 };
 
 export function generateStaticParams() {
@@ -26,10 +28,9 @@ export function generateMetadata({ params }: PageProps): Metadata {
   const tour = getTour(params.id);
   if (!tour) return {};
 
-  const price = getTourPriceFrom(tour);
   const image = getTourOgImage(tour);
   const title = `${tour.title} | Private Morocco Tour`;
-  const description = `${tour.tagline}. A ${tour.duration.toLowerCase()} private MoroccoMiles journey from USD ${price.toLocaleString("en-US")}, with certified native guides, authentic hand-crafted passages and a sequential daily itinerary for luxury American and European travelers.`;
+  const description = `${tour.tagline}. A ${tour.duration.toLowerCase()} private MoroccoMiles road, with the places it passes written day by day.`;
 
   return buildPageMetadata({
     title,
@@ -46,7 +47,6 @@ export default function TourDetailPage({ params }: PageProps) {
   const tour = getTour(params.id);
   if (!tour) notFound();
 
-  const price = getTourPriceFrom(tour);
   const image = getTourOgImage(tour);
 
   return (
@@ -74,7 +74,7 @@ export default function TourDetailPage({ params }: PageProps) {
             <ArrowLeft size={14} /> All tours
           </Link>
           <p className="mb-5 text-[10px] uppercase tracking-[0.45em] text-morocco-saffron">
-            {categoryLabel[tour.category]} · {tour.duration} · From USD {price.toLocaleString("en-US")}
+            {categoryLabel[tour.category]} · {tour.duration}
           </p>
           <h1 className="font-serif text-5xl text-morocco-sand md:text-7xl">{tour.title}</h1>
           <p className="mt-4 max-w-2xl font-serif text-xl italic text-morocco-sand/80 sm:text-2xl">{tour.tagline}</p>
@@ -82,12 +82,12 @@ export default function TourDetailPage({ params }: PageProps) {
       </section>
 
       <GeoInsight
-        answer={`${tour.title} is a private ${tour.duration.toLowerCase()} MoroccoMiles journey from USD ${price.toLocaleString("en-US")}, led by certified native guides along an authentic hand-crafted passage.`}
+        answer={`${tour.title} is a private ${tour.duration.toLowerCase()} MoroccoMiles road. ${tour.tagline}.`}
         insight="Local insider tips from our 15 years of craft shape every sequential day: hidden historical gems, luxury desert bivouacs where the road asks for them, and a pace written for upscale American and European travelers rather than a group timetable."
       />
 
       <section className="px-5 py-20 sm:px-8 sm:py-28 lg:px-12">
-        <div className="mx-auto max-w-3xl">
+        <div className="mx-auto max-w-5xl">
           <p className="mb-4 text-[10px] uppercase tracking-[0.4em] text-morocco-saffron">Daily schedule</p>
           <h2 className="font-serif text-4xl sm:text-5xl">The road, day by day.</h2>
           <ol className="relative mt-12 space-y-10 border-l border-morocco-saffron/25 pl-8">
@@ -98,7 +98,8 @@ export default function TourDetailPage({ params }: PageProps) {
                 </span>
                 <p className="text-[10px] uppercase tracking-[0.28em] text-morocco-saffron">Day {day.day}</p>
                 <h3 className="mt-2 font-serif text-3xl text-morocco-dark">{day.title}</h3>
-                <p className="mt-3 font-sans text-sm leading-relaxed tracking-wide text-stone-600 sm:text-base">{day.description}</p>
+                <DayStory day={day} />
+                <DayPhotos title={day.title} fallback={day.image} />
                 <p className="mt-4 inline-flex items-center gap-2 border border-morocco-saffron/20 bg-morocco-canvas px-3 py-1.5 text-[10px] uppercase tracking-[0.18em] text-morocco-saffron">
                   <Clock size={12} /> {day.metric}
                 </p>

@@ -703,13 +703,73 @@ async function handleBooking(request: Request, env: Env): Promise<Response> {
   );
 }
 
+async function recordWhatsAppClick(request: Request, env: Env): Promise<Response> {
+  const cors = corsHeaders(request, env);
+  const origin = request.headers.get("Origin");
+  const allowed = parseAllowedOrigins(env);
+  if (origin && !allowed.includes(origin)) {
+    return jsonResponse({ ok: false, error: "Origin is not allowed." }, 403, cors);
+  }
+
+  let pagePath = "";
+  try {
+    const raw = await request.text();
+    if (raw) {
+      const parsed: unknown = JSON.parse(raw);
+      if (isRecord(parsed)) pagePath = cleanText(parsed.path, 200);
+    }
+  } catch {
+    pagePath = "";
+  }
+
+  const supabase = getSupabaseConfig(env);
+  if (!supabase) {
+    console.log({ event: "whatsapp.click_unconfigured", pagePath });
+    return jsonResponse({ ok: false, error: "Click counter is not configured." }, 500, cors);
+  }
+
+  const response = await fetch(`${supabase.url}/rest/v1/whatsapp_clicks`, {
+    method: "POST",
+    headers: {
+      apikey: supabase.key,
+      Authorization: `Bearer ${supabase.key}`,
+      "Content-Type": "application/json",
+      Prefer: "return=minimal"
+    },
+    body: JSON.stringify({ page_path: pagePath || "/", source: "floating-button" }),
+    signal: AbortSignal.timeout(10000)
+  });
+
+  if (!response.ok) {
+    const detail = (await response.text()).slice(0, 400);
+    console.log({ event: "whatsapp.click_failed", pagePath, detail });
+    return jsonResponse({ ok: false, error: "Unable to record this click." }, 502, cors);
+  }
+
+  console.log({ event: "whatsapp.click_recorded", pagePath });
+  return jsonResponse({ ok: true }, 201, cors);
+}
+
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
     const cors = corsHeaders(request, env);
-    console.log({ event: "booking.request", method: request.method, path: new URL(request.url).pathname });
+    const path = new URL(request.url).pathname;
+    console.log({ event: "booking.request", method: request.method, path });
 
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: cors });
+    }
+
+    if (request.method === "POST" && path === "/whatsapp-click") {
+      try {
+        return await recordWhatsAppClick(request, env);
+      } catch (error) {
+        console.log({
+          event: "whatsapp.unhandled",
+          detail: error instanceof Error ? error.message : "unknown"
+        });
+        return jsonResponse({ ok: false, error: "Click counter is unavailable." }, 500, cors);
+      }
     }
 
     if (request.method === "POST") {
