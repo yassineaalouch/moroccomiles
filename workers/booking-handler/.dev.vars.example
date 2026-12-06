@@ -1,4 +1,6 @@
 NEXT_PUBLIC_SUPABASE_URL="https://your-project.supabase.co"
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY="sb_publishable_your_key"
+# Secret key from Supabase. Writes visits. Never put this in the public site.
+SUPABASE_SECRET_KEY="sb_secret_your_key"
 # Optional fallback if Cloudflare Email Sending is not onboarded yet.
 RESEND_API_KEY=""

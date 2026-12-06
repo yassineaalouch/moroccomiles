@@ -1,3 +1,5 @@
+import { recordVisit } from "./collect";
+
 const MAX_BODY_BYTES = 24 * 1024;
 const MAX_CITIES = 15;
 const MAX_LANDMARKS = 80;
@@ -326,6 +328,7 @@ type Bindings = Env & {
   NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY?: string;
   SUPABASE_URL?: string;
   SUPABASE_ANON_KEY?: string;
+  SUPABASE_SECRET_KEY?: string;
   EMAIL?: {
     send: (message: {
       to: string;
@@ -758,6 +761,18 @@ export default {
 
     if (request.method === "OPTIONS") {
       return new Response(null, { status: 204, headers: cors });
+    }
+
+    if (request.method === "POST" && path === "/collect") {
+      try {
+        return await recordVisit(request, env);
+      } catch (error) {
+        console.log({
+          event: "visit.unhandled",
+          detail: error instanceof Error ? error.message : "unknown"
+        });
+        return jsonResponse({ ok: false, error: "Visit tracking is unavailable." }, 500, cors);
+      }
     }
 
     if (request.method === "POST" && path === "/whatsapp-click") {
